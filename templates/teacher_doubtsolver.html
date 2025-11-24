@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Doubts</title>
+    <style>
+        body{
+            background:#0f172a;
+            color:#fff;
+            padding:30px;
+            font-family: Arial, sans-serif;
+        }
+        .container{
+            width:70%;
+            margin:auto;
+        }
+        h2{
+            color:#38bdf8;
+        }
+        .doubt-card{
+            background:#1e293b;
+            padding:14px;
+            border-radius:10px;
+            border:1px solid #334155;
+            margin-bottom:10px;
+        }
+        button{
+            background:#10b981;
+            border:none;
+            padding:8px 14px;
+            color:white;
+            border-radius:6px;
+            cursor:pointer;
+        }
+        button:hover{
+            background:#059669;
+        }
+        .attachment{
+            margin-top:8px;
+        }
+        img{
+            max-width:180px;
+            margin-top:6px;
+            border-radius:6px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Unanswered Doubts 👨‍🏫</h2>
+
+    {% for d in doubts %}
+    <div class="doubt-card">
+        <p><strong>{{ d.student.username }}</strong> asked:</p>
+        <p>{{ d.question }}</p>
+
+        {% if d.attachment %}
+            <div class="attachment">
+                📎 <a href="{{ d.attachment.url }}" target="_blank">Open Attachment</a>
+            </div>
+        {% endif %}
+
+        <br>
+        <a href="{% url 'answer_doubt' d.id %}">
+            <button>Answer This</button>
+        </a>
+    </div>
+    {% empty %}
+    <p>No pending questions 🎉</p>
+    {% endfor %}
+</div>
+</body>
+</html>

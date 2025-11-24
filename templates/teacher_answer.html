@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Answer Doubt</title>
+    <style>
+        body{
+            background:#0f172a;
+            padding:30px;
+            font-family: Arial;
+            color:#fff;
+        }
+        .container{
+            width:65%;
+            margin:auto;
+            background:#1e293b;
+            padding:20px;
+            border-radius:10px;
+            border:1px solid #334155;
+        }
+        textarea{
+            width:100%;
+            background:#0f172a;
+            border:1px solid #334155;
+            color:#fff;
+            padding:10px;
+            border-radius:8px;
+        }
+        button{
+            background:#2563eb;
+            margin-top:10px;
+            padding:10px 16px;
+            border:none;
+            border-radius:8px;
+            color:white;
+            cursor:pointer;
+        }
+        button:hover{
+            background:#1d4ed8;
+        }
+        img{
+            max-width:250px;
+            margin-top:6px;
+            border-radius:6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Answer Doubt</h2>
+
+    <p><strong>Student:</strong> {{ doubt.student.username }}</p>
+    <p><strong>Question:</strong> {{ doubt.question }}</p>
+
+    {% if doubt.attachment %}
+    <p>📎 Attachment: 
+        <a href="{{ doubt.attachment.url }}" target="_blank">Open File</a>
+    </p>
+
+    {% with file=doubt.attachment.url|lower %}
+        {% if file|slice:"-4:" == ".png" or file|slice:"-4:" == ".jpg" or file|slice:"-5:" == ".jpeg" %}
+            <img src="{{ doubt.attachment.url }}" style="max-width:300px;border-radius:10px;">
+        {% elif file|slice:"-4:" == ".pdf" %}
+            <embed src="{{ doubt.attachment.url }}" width="400" height="300" />
+        {% endif %}
+    {% endwith %}
+{% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit Answer</button>
+    </form>
+
+</div>
+
+</body>
+</html>

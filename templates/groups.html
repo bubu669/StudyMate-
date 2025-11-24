@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StudyMate – Groups</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 25px;
+    background: #0e1525;
+    font-family: "Inter", sans-serif;
+    color: #e5e7eb;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    max-width: 900px;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* Search */
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: white;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Create */
+.create-box {
+    background: #1e293b;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.create-box input,
+.create-box textarea {
+    width: 100%;
+    background: #0f172a;
+    color: #fff;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.create-box textarea {
+    height: 60px;
+    resize: none;
+}
+
+button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button.create {
+    background: #2563eb;
+    color: white;
+}
+button.create:hover {
+    background: #1d4ed8;
+}
+
+/* Group card */
+.group-card {
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.group-name {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #4f46e5;
+    margin-left: 5px;
+}
+
+.group-desc {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.meta {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* Buttons */
+button.join {
+    background: #10b981;
+    color: #fff;
+}
+button.join:hover {
+    background: #059669;
+}
+
+button.leave {
+    background: #ef4444;
+    color: #fff;
+}
+button.leave:hover {
+    background: #dc2626;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Study Groups</h1>
+
+    <input id="searchBar" placeholder="Search groups...">
+
+    <div class="create-box">
+        <input id="groupName" placeholder="Group Name">
+        <textarea id="groupDesc" placeholder="Description (optional)"></textarea>
+        <button class="create" onclick="createGroup()">Create Group</button>
+    </div>
+
+    <div id="groupList"></div>
+</div>
+
+<script>
+
+let currentUser = "StudentA";  // Later replace with Django session
+
+let groups = JSON.parse(localStorage.getItem("groups") || "[]");
+let myGroups = JSON.parse(localStorage.getItem("myGroups") || "[]");
+
+function saveData() {
+    localStorage.setItem("groups", JSON.stringify(groups));
+    localStorage.setItem("myGroups", JSON.stringify(myGroups));
+}
+
+function createGroup() {
+    let name = groupName.value.trim();
+    let desc = groupDesc.value.trim();
+
+    if (!name) return alert("Enter group name!");
+
+    groups.push({
+        name: name,
+        desc: desc,
+        owner: currentUser,
+        members: [currentUser]
+    });
+
+    myGroups.push(name);
+
+    saveData();
+    groupName.value = "";
+    groupDesc.value = "";
+    renderGroups();
+}
+
+function joinGroup(name) {
+    let g = groups.find(x => x.name === name);
+    if (!g.members.includes(currentUser)) {
+        g.members.push(currentUser);
+    }
+    myGroups.push(name);
+    saveData();
+    renderGroups();
+}
+
+function leaveGroup(name) {
+    let g = groups.find(x => x.name === name);
+    g.members = g.members.filter(m => m !== currentUser);
+    myGroups = myGroups.filter(gp => gp !== name);
+    saveData();
+    renderGroups();
+}
+
+function renderGroups() {
+    let area = document.getElementById("groupList");
+    area.innerHTML = "";
+
+    groups.forEach(g => {
+        let card = document.createElement("div");
+        card.className = "group-card";
+
+        let isMember = myGroups.includes(g.name);
+        let isOwner = g.owner === currentUser;
+
+        card.innerHTML = `
+            <div class="group-header">
+                <div>
+                    <span class="group-name">${g.name}</span>
+                    ${isOwner ? `<span class="badge">Owner</span>` : ""}
+                </div>
+                ${
+                    isMember
+                    ? `<button class="leave" onclick="leaveGroup('${g.name}')">Leave</button>`
+                    : `<button class="join" onclick="joinGroup('${g.name}')">Join</button>`
+                }
+            </div>
+
+            <div class="group-desc">${g.desc || "No description"}</div>
+            <div class="meta">👥 Members: ${g.members.length}</div>
+        `;
+
+        area.appendChild(card);
+    });
+}
+
+searchBar.addEventListener("input", () => {
+    let val = searchBar.value.toLowerCase();
+    document.querySelectorAll('.group-card').forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(val) ? "block" : "none";
+    });
+});
+
+renderGroups();
+
+</script>
+</body>
+</html>

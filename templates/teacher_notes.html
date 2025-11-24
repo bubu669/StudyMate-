@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes Provider – Teacher Panel</title>
+
+<style>
+    body { margin: 0; background: #0b1220; font-family: system-ui; color: #d6e1ff; }
+
+    .navbar {
+        background: rgba(20, 30, 55, 0.8);
+        padding: 18px 28px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        backdrop-filter: blur(12px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .navbar h2 { margin: 0; font-size: 1.5rem; color: #fff; }
+
+    .container { padding: 25px 35px; }
+
+    .upload-box {
+        background: rgba(255,255,255,0.06);
+        padding: 30px;
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,0.08);
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .upload-box:hover {
+        border-color: #3a7afe;
+        box-shadow: 0 0 15px rgba(58,122,254,0.3);
+    }
+
+    input[type="file"] {
+        margin-top: 20px;
+        font-size: 1rem;
+        color: #d6e1ff;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.05);
+        padding: 20px;
+        border-radius: 18px;
+        border: 1px solid rgba(255,255,255,0.08);
+        backdrop-filter: blur(14px);
+    }
+
+    .title { color: #fff; font-size: 1.2rem; }
+    .info { opacity: 0.8; font-size: 0.9rem; }
+
+    .button {
+        margin-top: 12px;
+        padding: 8px 14px;
+        background: #2a4eff;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+        border: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Notes Provider</h2>
+</div>
+
+<div class="container">
+
+    <div class="upload-box">
+        <h3>Upload Class Notes</h3>
+        <p>PDF, Images, or DOCX supported</p>
+        <input type="file">
+        <button class="button" style="margin-top:15px;">Upload Notes</button>
+    </div>
+
+    <h3>Uploaded Notes</h3>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="title">Stacks & Queues</div>
+            <div class="info">CSE 2A · PDF · 2.3MB</div>
+            <button class="button">View / Download</button>
+        </div>
+
+        <div class="card">
+            <div class="title">Python File Handling</div>
+            <div class="info">CSE 1B · PDF · 1.2MB</div>
+            <button class="button">View / Download</button>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

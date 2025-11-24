@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders | StudyMate Teacher</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #fff;
+        }
+
+        .topbar {
+            background: #161b22;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 2px solid #30363d;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 15px;
+            background: #21262d;
+            color: white;
+            font-size: 16px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: #238636;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #2ea043;
+        }
+
+        .reminder-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .reminder-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .reminder-time {
+            font-size: 14px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">Reminders</div>
+
+    <div class="container">
+
+        <!-- Create Reminder -->
+        <div class="section-title">Set a Reminder</div>
+
+        <input type="text" class="input-box" id="reminderTitle" placeholder="Reminder Title">
+
+        <input type="datetime-local" class="input-box" id="reminderTime">
+
+        <button class="btn" onclick="addReminder()">Add Reminder</button>
+
+        <hr style="margin: 30px 0; border: 0.5px solid #30363d;">
+
+        <!-- Reminder List -->
+        <div class="section-title">Upcoming Reminders</div>
+
+        <div id="reminderList"></div>
+
+    </div>
+
+    <script>
+        function addReminder() {
+            let title = document.getElementById("reminderTitle").value;
+            let time = document.getElementById("reminderTime").value;
+
+            if (!title || !time) {
+                alert("Please fill all fields");
+                return;
+            }
+
+            let list = document.getElementById("reminderList");
+
+            let card = document.createElement("div");
+            card.className = "reminder-card";
+
+            let formattedTime = new Date(time).toLocaleString();
+
+            card.innerHTML = `
+                <div class="reminder-title">${title}</div>
+                <div class="reminder-time">⏰ ${formattedTime}</div>
+            `;
+
+            list.prepend(card);
+
+            document.getElementById("reminderTitle").value = "";
+            document.getElementById("reminderTime").value = "";
+        }
+    </script>
+
+</body>
+</html>

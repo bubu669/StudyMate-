@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <style>
+        body {font-family: Arial; background:#f4f4f4; display:flex; justify-content:center; padding-top:40px;}
+        .box {background:white; padding:25px; width:350px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+        button {width:100%; background:#4f46e5; color:white; padding:10px; border:none; border-radius:6px;}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Create Account</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+    
+</body>
+</html>

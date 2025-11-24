@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewards | StudyMate Teacher</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #fff;
+        }
+
+        .topbar {
+            background: #161b22;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 2px solid #30363d;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            background: #21262d;
+            border: none;
+            color: white;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: #238636;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #2ea043;
+        }
+
+        .reward-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .reward-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .reward-points {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">Rewards & XP System</div>
+
+    <div class="container">
+
+        <!-- Add Reward -->
+        <div class="section-title">Add New Reward</div>
+
+        <input type="text" id="rewardName" class="input-box" placeholder="Reward Name (e.g., Gold Star Badge)">
+        <input type="number" id="rewardPoints" class="input-box" placeholder="Points Required">
+
+        <button class="btn" onclick="addReward()">Add Reward</button>
+
+        <hr style="margin: 30px 0; border: 0.5px solid #30363d;">
+
+        <!-- Rewards List -->
+        <div class="section-title">Available Rewards</div>
+
+        <div id="rewardList"></div>
+
+    </div>
+
+    <script>
+        function addReward() {
+            let name = document.getElementById("rewardName").value;
+            let points = document.getElementById("rewardPoints").value;
+
+            if (!name || !points) {
+                alert("Please enter reward name and points.");
+                return;
+            }
+
+            let list = document.getElementById("rewardList");
+            let card = document.createElement("div");
+            card.className = "reward-card";
+
+            card.innerHTML = `
+                <div class="reward-title">${name}</div>
+                <div class="reward-points">⭐ Requires ${points} XP</div>
+            `;
+
+            list.prepend(card);
+
+            document.getElementById("rewardName").value = "";
+            document.getElementById("rewardPoints").value = "";
+        }
+    </script>
+
+</body>
+</html>

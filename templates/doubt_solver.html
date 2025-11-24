@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ask Your Doubts</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            margin:0;
+            padding:30px;
+            color:#e2e8f0;
+        }
+
+        .container{
+            width: 70%;
+            margin:auto;
+        }
+
+        h2{
+            color:#38bdf8;
+            margin-bottom: 10px;
+        }
+
+        form{
+            background:#1e293b;
+            padding:18px;
+            border-radius:10px;
+            margin-bottom:20px;
+            border:1px solid #334155;
+        }
+
+        textarea{
+            width:100%;
+            padding:10px;
+            border-radius:8px;
+            background:#0f172a;
+            border:1px solid #334155;
+            color:#fff;
+        }
+
+        input[type="file"]{
+            margin-top:10px;
+            color:#94a3b8;
+        }
+
+        button{
+            margin-top:10px;
+            padding:10px 18px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .doubt-card{
+            background:#1e293b;
+            padding:14px;
+            border-radius:10px;
+            border:1px solid #334155;
+            margin-bottom:12px;
+        }
+
+        .answer{
+            color:#10b981;
+            margin-top:8px;
+            font-size:14px;
+        }
+
+        .pending{
+            color:#f87171;
+            font-size:14px;
+        }
+
+        img{
+            max-width:200px;
+            margin-top:8px;
+            display:block;
+            border-radius:6px;
+        }
+
+        .date{
+            font-size:12px;
+            color:#94a3b8;
+            margin-top:6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Ask Your Doubt 👨‍🎓</h2>
+
+    <!-- Form -->
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <label>Ask Your Doubt</label>
+        {{ form.question }}
+    
+        <label>Attach Image/PDF (optional):</label>
+        {{ form.attachment }}
+    
+        <button type="submit">Send</button>
+    </form>
+    
+
+    <h2>Your Doubts</h2>
+
+    {% for d in doubts %}
+<div class="doubt-card">
+
+    <strong>Q:</strong> {{ d.question }}
+
+    <!-- Attachment PREVIEW goes here -->
+    {% if d.attachment %}
+        <p>📎 Attachment: 
+            <a href="{{ d.attachment.url }}" target="_blank">Open File</a>
+        </p>
+
+        {% with file=d.attachment.url|lower %}
+            {% if file|slice:"-4:" == ".png" or file|slice:"-4:" == ".jpg" or file|slice:"-5:" == ".jpeg" %}
+                <img src="{{ d.attachment.url }}" style="max-width:250px;border-radius:10px;margin-top:8px;">
+            {% elif file|slice:"-4:" == ".pdf" %}
+                <embed src="{{ d.attachment.url }}" width="300" height="250" />
+            {% endif %}
+        {% endwith %}
+    {% endif %}
+
+    {% if d.answer %}
+        <p class="answer">✔ Teacher Answer: {{ d.answer }}</p>
+    {% else %}
+        <p class="pending">Waiting for teacher response...</p>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+
+</body>
+</html>

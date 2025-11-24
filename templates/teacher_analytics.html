@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f1115;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .card-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #1b1f24;
+            padding: 20px;
+            width: 220px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.05);
+        }
+
+        .charts {
+            width: 90%;
+            margin: auto;
+            margin-top: 20px;
+        }
+
+        .chart-card {
+            background: #1b1f24;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .table-card {
+            width: 90%;
+            margin: 20px auto;
+            background: #1b1f24;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            color: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Analytics Dashboard</div>
+
+    <!-- TOP CARDS -->
+    <div class="card-wrapper">
+        <div class="card">
+            <h3>Total Students</h3>
+            <h1>42</h1>
+        </div>
+
+        <div class="card">
+            <h3>Assignments Created</h3>
+            <h1>18</h1>
+        </div>
+
+        <div class="card">
+            <h3>Doubts Solved</h3>
+            <h1>64</h1>
+        </div>
+
+        <div class="card">
+            <h3>Average Attendance</h3>
+            <h1>87%</h1>
+        </div>
+    </div>
+
+    <!-- NEW ANALYTICS -->
+    <div class="card-wrapper">
+        <div class="card">
+            <h3>Average Assignment Marks</h3>
+            <h1>76%</h1>
+        </div>
+
+        <div class="card">
+            <h3>Quiz Average Score</h3>
+            <h1>68%</h1>
+        </div>
+
+        <div class="card">
+            <h3>Class Highest Score</h3>
+            <h1>98%</h1>
+        </div>
+
+        <div class="card">
+            <h3>Assignment Attempt Rate</h3>
+            <h1>91%</h1>
+        </div>
+    </div>
+
+    <!-- CHART SECTION -->
+    <div class="charts">
+
+        <!-- Monthly Student Activity -->
+        <div class="chart-card">
+            <h2>Monthly Student Activity</h2>
+            <canvas id="activityChart"></canvas>
+        </div>
+
+        <!-- Assignment Attempt Chart -->
+        <div class="chart-card">
+            <h2>Assignment Attempts per Assignment</h2>
+            <canvas id="assignmentChart"></canvas>
+        </div>
+
+        <!-- Quiz Performance -->
+        <div class="chart-card">
+            <h2>Quiz Performance (Average Marks per Quiz)</h2>
+            <canvas id="quizChart"></canvas>
+        </div>
+
+        <!-- Highest Marks Comparison -->
+        <div class="chart-card">
+            <h2>Marks Comparison (Top Scorers)</h2>
+            <canvas id="topScoreChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- TOP STUDENTS TABLE -->
+    <div class="table-card">
+        <h2>Top Performing Students</h2>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Average Marks</th>
+                <th>Best Score</th>
+            </tr>
+
+            <tr>
+                <td>Aarav Sharma</td>
+                <td>92%</td>
+                <td>98%</td>
+            </tr>
+
+            <tr>
+                <td>Meera Iyer</td>
+                <td>89%</td>
+                <td>96%</td>
+            </tr>
+
+            <tr>
+                <td>Rohan Desai</td>
+                <td>86%</td>
+                <td>94%</td>
+            </tr>
+
+        </table>
+    </div>
+
+    <script>
+        // MONTHLY ACTIVITY
+        new Chart(document.getElementById("activityChart"), {
+            type: "line",
+            data: {
+                labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+                datasets: [{
+                    label: "Active Students",
+                    data: [30, 32, 28, 35, 40, 42],
+                    borderColor: "#34eb6b",
+                    backgroundColor: "rgba(52, 235, 107, 0.2)",
+                    tension: 0.4,
+                    fill: true
+                }]
+            }
+        });
+
+        // ASSIGNMENT ATTEMPTS
+        new Chart(document.getElementById("assignmentChart"), {
+            type: "bar",
+            data: {
+                labels: ["Assignment 1", "Assignment 2", "Assignment 3", "Assignment 4"],
+                datasets: [{
+                    label: "Attempts",
+                    data: [38, 40, 36, 34],
+                    backgroundColor: "#4bc0c0"
+                }]
+            }
+        });
+
+        // QUIZ PERFORMANCE
+        new Chart(document.getElementById("quizChart"), {
+            type: "line",
+            data: {
+                labels: ["Quiz 1", "Quiz 2", "Quiz 3", "Quiz 4"],
+                datasets: [{
+                    label: "Average Score (%)",
+                    data: [62, 70, 65, 75],
+                    borderColor: "#ffcd56",
+                    backgroundColor: "rgba(255,205,86,0.2)",
+                    tension: 0.4,
+                    fill: true
+                }]
+            }
+        });
+
+        // TOP STUDENTS CHART
+        new Chart(document.getElementById("topScoreChart"), {
+            type: "bar",
+            data: {
+                labels: ["Aarav", "Meera", "Rohan"],
+                datasets: [{
+                    label: "Best Score (%)",
+                    data: [98, 96, 94],
+                    backgroundColor: ["#36a2eb", "#ff6384", "#4bc0c0"]
+                }]
+            }
+        });
+    </script>
+
+</body>
+</html>

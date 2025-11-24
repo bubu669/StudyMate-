@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student UI – Quizzes</title>
+<style>
+    body {
+        background: #0b1221;
+        font-family: "Inter", sans-serif;
+        color: #e5e7eb;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        width: 85%;
+        margin: auto;
+        padding: 30px;
+    }
+    h1 {
+        color: #fff;
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+
+    /* QUIZ CARD LIST */
+    .quiz-card {
+        background: rgba(22, 33, 62, 0.75);
+        border: 1px solid rgba(66, 153, 225, 0.2);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+        transition: 0.25s;
+    }
+    .quiz-card:hover {
+        transform: scale(1.02);
+        border-color: #3b82f6;
+    }
+    .quiz-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #fff;
+    }
+    .quiz-info {
+        color: #9ca3af;
+        font-size: 14px;
+        margin: 6px 0 12px;
+    }
+    .btn {
+        background: #2563eb;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        border: none;
+        transition: 0.2s;
+    }
+    .btn:hover {
+        background: #1d4ed8;
+    }
+
+    /* QUIZ ATTEMPT SECTION */
+    #quizAttemptBox {
+        display: none;
+        background: rgba(18, 25, 41, 0.9);
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 25px;
+        border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+    .question {
+        margin-bottom: 18px;
+        padding: 15px;
+        background: rgba(30, 41, 59, 0.6);
+        border-radius: 8px;
+    }
+    .question h3 {
+        margin-bottom: 10px;
+        color: #f1f5f9;
+    }
+    .option {
+        margin: 6px 0;
+    }
+
+    /* SCORE BOX */
+    #scoreBox {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        background: rgba(30, 41, 59, 0.75);
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid #2563eb;
+    }
+    #scoreBox h2 {
+        margin: 0;
+        color: #fff;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📘 Quizzes</h1>
+
+    <!-- Quiz List -->
+    <div id="quizList"></div>
+
+    <!-- Quiz Attempt Section -->
+    <div id="quizAttemptBox"></div>
+
+    <!-- Score Box -->
+    <div id="scoreBox">
+        <h2 id="scoreText"></h2>
+    </div>
+</div>
+
+<script>
+/* ------------------------------
+   QUIZ DATA (Edit quizzes here)
+-------------------------------*/
+const quizzes = [
+    {
+        id: 1,
+        title: "DSA – Recursion Basics",
+        questions: [
+            {
+                q: "What is recursion?",
+                options: ["A loop", "A function calling itself", "Variable swapping", "None"],
+                answer: 1
+            },
+            {
+                q: "Which data structure uses recursion heavily?",
+                options: ["Stack", "Queue", "Array", "Heap"],
+                answer: 0
+            }
+        ]
+    },
+    {
+        id: 2,
+        title: "Python – Functions",
+        questions: [
+            {
+                q: "What keyword defines a function in Python?",
+                options: ["function", "def", "lambda", "fun"],
+                answer: 1
+            }
+        ]
+    }
+];
+
+
+function loadQuizCards() {
+    let box = document.getElementById("quizList");
+    box.innerHTML = "";
+
+    quizzes.forEach(q => {
+        box.innerHTML += `
+        <div class="quiz-card">
+            <div class="quiz-title">${q.title}</div>
+            <div class="quiz-info">Questions: ${q.questions.length}</div>
+            <button class="btn" onclick="startQuiz(${q.id})">Attempt Quiz</button>
+        </div>`;
+    });
+}
+loadQuizCards();
+
+
+let currentQuiz = null;
+
+function startQuiz(id) {
+    currentQuiz = quizzes.find(q => q.id === id);
+    let quizBox = document.getElementById("quizAttemptBox");
+    quizBox.style.display = "block";
+
+    quizBox.innerHTML = `<h2>${currentQuiz.title}</h2>`;
+
+    currentQuiz.questions.forEach((q, i) => {
+        quizBox.innerHTML += `
+        <div class="question">
+            <h3>Q${i+1}. ${q.q}</h3>
+            ${q.options.map((opt, idx) => `
+                <div class="option">
+                    <input type="radio" name="q${i}" value="${idx}"> ${opt}
+                </div>
+            `).join("")}
+        </div>`;
+    });
+
+    quizBox.innerHTML += `<button class="btn" onclick="submitQuiz()">Submit Quiz</button>`;
+}
+
+
+function submitQuiz() {
+    let score = 0;
+
+    currentQuiz.questions.forEach((q, i) => {
+        let selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && Number(selected.value) === q.answer) {
+            score++;
+        }
+    });
+
+    document.getElementById("scoreText").innerText =
+        `Your Score: ${score} / ${currentQuiz.questions.length}`;
+    document.getElementById("scoreBox").style.display = "block";
+
+    saveQuizHistory(currentQuiz.id, score);
+}
+
+/* ------------------------------
+   SAVE QUIZ RESULT (localStorage)
+-------------------------------*/
+function saveQuizHistory(id, score) {
+    let history = JSON.parse(localStorage.getItem("quizHistory") || "[]");
+
+    history.push({
+        quizId: id,
+        score: score,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("quizHistory", JSON.stringify(history));
+}
+</script>
+
+</body>
+</html>

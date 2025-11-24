@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Maker – Teacher Panel</title>
+
+<style>
+    body { margin:0; background:#0b1220; font-family:system-ui; color:#d6e1ff; }
+
+    .navbar {
+        background: rgba(20,30,55,0.8);
+        padding: 18px 28px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        backdrop-filter: blur(12px);
+        display:flex; align-items:center; justify-content:space-between;
+    }
+    .navbar h2 { color:white; margin:0; }
+
+    .container { padding: 25px 35px; }
+
+    .box {
+        background: rgba(255,255,255,0.06);
+        padding: 25px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    input, textarea {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        background: rgba(255,255,255,0.1);
+        border: none;
+        border-radius: 10px;
+        color: white;
+    }
+
+    .button {
+        margin-top: 14px;
+        padding: 10px 16px;
+        background: #3a7afe;
+        color: white;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Quiz Maker</h2>
+</div>
+
+<div class="container">
+
+    <div class="box">
+        <h3>Create New Quiz</h3>
+
+        <label>Quiz Title</label>
+        <input type="text" placeholder="Enter quiz name">
+
+        <label>Question</label>
+        <textarea rows="3" placeholder="Enter question"></textarea>
+
+        <label>Correct Answer</label>
+        <input type="text" placeholder="Enter correct answer">
+
+        <button class="button">Add Question</button>
+    </div>
+
+    <h3>Your Saved Quizzes</h3>
+
+    <div class="box">
+        <h3>Python Basics Quiz</h3>
+        <p>5 questions · Created yesterday</p>
+        <button class="button">View / Edit</button>
+    </div>
+
+    <div class="box">
+        <h3>Data Structures Quiz</h3>
+        <p>10 questions · Created 3 days ago</p>
+        <button class="button">View / Edit</button>
+    </div>
+
+</div>
+
+</body>
+</html>

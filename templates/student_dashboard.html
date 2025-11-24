@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>StudyMate - Student Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --bg-card: #020617;
+      --bg-soft: #0b1220;
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --accent-strong: #4f46e5;
+      --text: #e5e7eb;
+      --text-soft: #9ca3af;
+      --text-softer: #6b7280;
+      --danger: #ef4444;
+      --warning: #f97316;
+      --success: #22c55e;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.8);
+    }
+
+    body.light {
+      --bg: #f3f4f6;
+      --bg-elevated: #f9fafb;
+      --bg-card: #ffffff;
+      --bg-soft: #e5e7eb;
+      --border-subtle: rgba(148, 163, 184, 0.35);
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --accent-strong: #4f46e5;
+      --text: #111827;
+      --text-soft: #4b5563;
+      --text-softer: #6b7280;
+      --shadow-soft: 0 14px 35px rgba(15, 23, 42, 0.15);
+      --shadow-card: 0 12px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 50%, #020617 100%);
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: flex;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-subtle);
+      padding: 18px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      box-shadow: 12px 0 36px rgba(15, 23, 42, 0.15);
+      z-index: 20;
+      color: var(--text);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 4px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 4px;
+    }
+
+    .logo-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-strong);
+      color: #f9fafb;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      letter-spacing: 0.18em;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: all 0.16s ease-out;
+    }
+
+    .nav-item .icon {
+      font-size: 20px;
+    }
+
+    .nav-item:hover {
+      background: var(--accent-soft);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border-color: rgba(129, 140, 248, 0.6);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 10px 10px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px dashed var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--text-soft);
+    }
+
+    .sidebar-caption {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--accent);
+      color: #f9fafb;
+      font-weight: 500;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-subtle);
+      color: var(--text-soft);
+    }
+
+    .btn-small {
+      font-size: 12px;
+      padding: 5px 9px;
+    }
+
+    .btn-outline .icon {
+      font-size: 17px;
+    }
+
+    /* Main layout */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: calc(100% - 260px);
+      background: radial-gradient(circle at top, #0b1120 0, #020617 45%, #020617 100%);
+      color: var(--text);
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      backdrop-filter: blur(18px);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96));
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      margin: 0 0 2px;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .topbar-left {
+      flex: 1;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      min-width: 220px;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      border-radius: 999px;
+      padding: 8px 32px 8px 32px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .search-wrapper input::placeholder {
+      color: var(--text-softer);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--text-softer);
+    }
+
+    .icon-button {
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.16s ease-out;
+      color: var(--text-soft);
+    }
+
+    .icon-button:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.5);
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), rgba(15, 23, 42, 0.8));
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #38bdf8, #1d4ed8);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .user-role {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    /* Content */
+    .content {
+      padding: 20px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .main-grid {
+      grid-template-columns: 1.6fr 1.1fr;
+    }
+
+    .bottom-grid {
+      grid-template-columns: 1.2fr 1.2fr;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, #020617, #020617);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-card);
+      padding: 16px 16px 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-header.spaced {
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 10% -10%, rgba(56, 189, 248, 0.25), transparent),
+        radial-gradient(circle at 110% 110%, rgba(59, 130, 246, 0.17), transparent);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .stat-card > * {
+      position: relative;
+    }
+
+    .card-header .card-label {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .card-icon {
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .stat-main {
+      margin: 10px 0 2px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .stat-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-soft);
+    }
+
+    .stat-pill.positive {
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #4ade80;
+      background: rgba(22, 163, 74, 0.08);
+    }
+
+    .stat-pill.warning {
+      border-color: rgba(249, 115, 22, 0.7);
+      color: #fed7aa;
+      background: rgba(249, 115, 22, 0.08);
+    }
+
+    .stat-footer {
+      margin-top: 8px;
+    }
+
+    .stat-caption {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .progress-bar {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #16a34a, #22c55e);
+      background-size: 200% 100%;
+      animation: progressFlow 2s linear infinite;
+    }
+
+    @keyframes progressFlow {
+      0% { background-position: 0 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .mini-list {
+      list-style: none;
+      padding: 6px 0 0;
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .mini-list li + li {
+      margin-top: 2px;
+    }
+
+    .chip-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      gap: 2px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: none;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-soft);
+    }
+
+    .chip-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .courses-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .course-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 11px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .course-title {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .course-meta {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .course-tag {
+      margin: 6px 0 0;
+      font-size: 11px;
+      color: #bfdbfe;
+    }
+
+    .course-progress {
+      width: 160px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .course-percent {
+      align-self: flex-end;
+      font-weight: 500;
+    }
+
+    .course-status {
+      align-self: flex-end;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .course-status.on-track {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+    }
+
+    .course-status.at-risk {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+    }
+
+    .table-wrapper {
+      margin-top: 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      overflow: hidden;
+    }
+
+    .tasks-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .tasks-table thead {
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .tasks-table th,
+    .tasks-table td {
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    .tasks-table th {
+      font-weight: 500;
+      color: var(--text-soft);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .tasks-table tbody tr:nth-child(odd) {
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    .tasks-table tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .tasks-table tbody tr:hover {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+
+    .badge-assignment {
+      background: rgba(59, 130, 246, 0.2);
+      color: #bfdbfe;
+      border-color: rgba(59, 130, 246, 0.6);
+    }
+
+    .badge-test {
+      background: rgba(249, 115, 22, 0.2);
+      color: #fed7aa;
+      border-color: rgba(249, 115, 22, 0.7);
+    }
+
+    .badge-recap {
+      background: rgba(34, 197, 94, 0.2);
+      color: #bbf7d0;
+      border-color: rgba(34, 197, 94, 0.7);
+    }
+
+    .badge-lab {
+      background: rgba(147, 51, 234, 0.2);
+      color: #e9d5ff;
+      border-color: rgba(147, 51, 234, 0.7);
+    }
+
+    .badge-group {
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.7);
+    }
+
+    .badge-pending {
+      background: rgba(248, 250, 252, 0.02);
+      color: #f97316;
+      border-color: rgba(249, 115, 22, 0.6);
+    }
+
+    .badge-completed {
+      background: rgba(22, 163, 74, 0.2);
+      color: #bbf7d0;
+      border-color: rgba(22, 163, 74, 0.8);
+    }
+
+    .today-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-soft);
+    }
+
+    .leaderboard {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 12px;
+    }
+
+    .leaderboard-item.me {
+      border-color: rgba(59, 130, 246, 0.7);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.5);
+    }
+
+    .rank { width: 28px; text-align:center; font-weight:700; }
+
+    .lb-main { flex:1; }
+
+    .lb-name { font-weight:600; }
+
+    .lb-meta { font-size:11px; color:var(--text-soft); }
+
+    .lb-xp { font-size:11px; color:#4ade80; }
+
+    .activity-timeline {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.95);
+      font-size: 12px;
+    }
+
+    .activity-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-top: 5px;
+      background: radial-gradient(circle, #22c55e, #16a34a);
+    }
+
+    .activity-title { margin:0; }
+
+    .activity-meta { margin:2px 0 0; font-size:11px; color:var(--text-soft); }
+
+    .activity-xp { margin-left:auto; font-size:11px; color:#4ade80; }
+
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-grid  { grid-template-columns: 1fr; }
+      .bottom-grid{ grid-template-columns: 1fr; }
+      .main       { max-width:100%; }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease-out;
+      }
+
+      body.sidebar-open .sidebar { transform: translateX(0); }
+
+      .topbar   { padding-inline:16px; }
+      .content  { padding-inline:16px; }
+
+      .menu-toggle { display:grid; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-right { flex-wrap: wrap; }
+      .search-wrapper { min-width: 180px; }
+      .user-chip { display:none; }
+    }
+  </style>
+</head>
+<body class="app">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-circle">SM</div>
+      <div class="brand">
+        <div class="brand-title">StudyMate</div>
+        <div class="brand-subtitle">STUDENT EDITION</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/student/dashboard/" class="nav-item active">
+        <span class="material-symbols-rounded icon">apps</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="/student/notes" class="nav-item">
+        <span class="material-symbols-rounded icon">menu_book</span>
+        <span>Notes</span>
+      </a>
+      <a href="/student/doubts" class="nav-item">
+        <span class="material-symbols-rounded icon">help</span>
+        <span>Doubt Solver</span>
+      </a>
+      <a href="/student/quizzes" class="nav-item">
+        <span class="material-symbols-rounded icon">checklist</span>
+        <span>Quizzes</span>
+      </a>
+      <a href="/student/groups" class="nav-item">
+        <span class="material-symbols-rounded icon">group</span>
+        <span>Groups</span>
+      </a>
+      <a href="/student/reminders" class="nav-item">
+        <span class="material-symbols-rounded icon">notifications</span>
+        <span>Reminders</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p class="sidebar-caption">Streak: <strong>12 days 🔥</strong></p>
+      <a href="/logout/" class="btn btn-small btn-outline">
+        <span class="material-symbols-rounded icon">logout</span>
+        Logout
+    </a>
+    
+        
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-button menu-toggle" id="menuToggle">
+        <span class="material-symbols-rounded">menu</span>
+      </button>
+
+      <div class="topbar-left">
+        <h1 class="page-title">Welcome back, {{ request.user.username }} 👋</h1>
+
+        <p class="page-subtitle">
+          Here’s a quick snapshot of your learning today.
+        </p>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-wrapper">
+          <span class="material-symbols-rounded search-icon">search</span>
+          <input type="text" placeholder="Search notes, quizzes, groups..." id="searchInput" />
+        </div>
+
+        <button class="icon-button" id="themeToggle" title="Toggle light / dark mode">
+          <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+        </button>
+
+        <div class="user-chip">
+          <div class="avatar">A</div>
+          <div class="user-meta">
+            <span class="user-name">{{ request.user.username }}</span>
+            <span class="user-role">Student · CSE</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Stats cards -->
+      <section class="grid stats-grid">
+        <article class="card stat-card">
+          <div class="card-header">
+            <span class="card-label">XP Earned</span>
+            <span class="material-symbols-rounded card-icon">auto_awesome</span>
+          </div>
+          <div class="stat-main">
+            <span class="stat-value">4,820</span>
+            <span class="stat-pill positive">+320 today</span>
+          </div>
+          <div class="stat-footer">
+            <span class="stat-caption">You’re in the top 8% this week.</span>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="card-header">
+            <span class="card-label">Current Streak</span>
+            <span class="material-symbols-rounded card-icon">local_fire_department</span>
+          </div>
+          <div class="stat-main">
+            <span class="stat-value">12 days</span>
+            <span class="stat-pill">Goal: 21 days</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 57%;"></div>
+          </div>
+          <div class="stat-footer">
+            <span class="stat-caption">Keep it up to unlock a new avatar.</span>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="card-header">
+            <span class="card-label">Upcoming Quizzes</span>
+            <span class="material-symbols-rounded card-icon">event</span>
+          </div>
+          <div class="stat-main">
+            <span class="stat-value">3</span>
+            <span class="stat-pill warning">Next: Tomorrow</span>
+          </div>
+          <ul class="mini-list">
+            <li><strong>DSA Quiz</strong> · 10:00 AM</li>
+            <li><strong>Maths CT</strong> · Wed</li>
+          </ul>
+        </article>
+
+        <article class="card stat-card">
+          <div class="card-header">
+            <span class="card-label">Pending Tasks</span>
+            <span class="material-symbols-rounded card-icon">check_circle</span>
+          </div>
+          <div class="stat-main">
+            <span class="stat-value" id="pendingTasksCount">5</span>
+            <span class="stat-pill">2 due today</span>
+          </div>
+          <div class="stat-footer">
+            <span class="stat-caption">Finish 3 tasks to clear today’s load.</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Courses and tasks -->
+      <section class="grid main-grid">
+        <section class="card">
+          <header class="card-header spaced">
+            <div>
+              <h2 class="card-title">Ongoing Courses</h2>
+              <p class="card-subtitle">Track your progress across subjects.</p>
+            </div>
+            <div class="chip-group">
+              <button class="chip chip-active" data-filter="all">All</button>
+              <button class="chip" data-filter="theory">Theory</button>
+              <button class="chip" data-filter="lab">Lab</button>
+            </div>
+          </header>
+
+          <div class="courses-list" id="coursesList">
+            <article class="course-row" data-type="theory">
+              <div class="course-main">
+                <h3 class="course-title">Data Structures & Algorithms</h3>
+                <p class="course-meta">Section A · Mon, Wed, Fri</p>
+                <p class="course-tag">Next: Complete Linked List assignment</p>
+              </div>
+              <div class="course-progress">
+                <span class="course-percent">68%</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 68%;"></div>
+                </div>
+                <span class="course-status on-track">On track</span>
+              </div>
+            </article>
+
+            <article class="course-row" data-type="lab">
+              <div class="course-main">
+                <h3 class="course-title">Programming Lab (Python)</h3>
+                <p class="course-meta">Lab 205 · Thu</p>
+                <p class="course-tag">Next: File handling mini-project</p>
+              </div>
+              <div class="course-progress">
+                <span class="course-percent">45%</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 45%;"></div>
+                </div>
+                <span class="course-status at-risk">Needs focus</span>
+              </div>
+            </article>
+
+            <article class="course-row" data-type="theory">
+              <div class="course-main">
+                <h3 class="course-title">Discrete Mathematics</h3>
+                <p class="course-meta">Section B · Tue, Thu</p>
+                <p class="course-tag">Next: Practice graph theory problems</p>
+              </div>
+              <div class="course-progress">
+                <span class="course-percent">82%</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 82%;"></div>
+                </div>
+                <span class="course-status on-track">On track</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card">
+          <header class="card-header spaced">
+            <div>
+              <h2 class="card-title">Upcoming Tasks</h2>
+              <p class="card-subtitle">Assignments, quizzes and recaps.</p>
+            </div>
+            <span class="today-pill" id="todayDate"></span>
+          </header>
+
+          <div class="table-wrapper">
+            <table class="tasks-table" id="tasksTable">
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Course</th>
+                  <th>Due</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-status="pending">
+                  <td>Linked List Assignment</td>
+                  <td>DSA</td>
+                  <td>Today · 11:59 PM</td>
+                  <td><span class="badge badge-assignment">Assignment</span></td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                </tr>
+                <tr data-status="pending">
+                  <td>Quiz 2 - Recurrence</td>
+                  <td>DSA</td>
+                  <td>Tomorrow · 10:00 AM</td>
+                  <td><span class="badge badge-test">Quiz</span></td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                </tr>
+                <tr data-status="completed">
+                  <td>Set Theory Recap Capsule</td>
+                  <td>Discrete Maths</td>
+                  <td>Yesterday</td>
+                  <td><span class="badge badge-recap">Recap</span></td>
+                  <td><span class="badge badge-completed">Done</span></td>
+                </tr>
+                <tr data-status="pending">
+                  <td>Lab Report - File IO</td>
+                  <td>Python Lab</td>
+                  <td>Fri</td>
+                  <td><span class="badge badge-lab">Lab</span></td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                </tr>
+                <tr data-status="pending">
+                  <td>Group Study Session</td>
+                  <td>DSA + Maths</td>
+                  <td>Sat · 7:00 PM</td>
+                  <td><span class="badge badge-group">Group</span></td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Leaderboard & activity -->
+      <section class="grid bottom-grid">
+        <section class="card">
+          <header class="card-header spaced">
+            <div>
+              <h2 class="card-title">Leaderboard (This Week)</h2>
+              <p class="card-subtitle">Compete with your classmates.</p>
+            </div>
+          </header>
+          <ul class="leaderboard">
+            <li class="leaderboard-item me">
+              <span class="rank">#2</span>
+              <div class="lb-main">
+                <span class="lb-name">You</span>
+                <span class="lb-meta">4,820 XP · 12-day streak</span>
+              </div>
+              <span class="lb-xp">▲ +320</span>
+            </li>
+            <li class="leaderboard-item">
+              <span class="rank">#1</span>
+              <div class="lb-main">
+                <span class="lb-name">Ananya</span>
+                <span class="lb-meta">5,140 XP · 16-day streak</span>
+              </div>
+              <span class="lb-xp">▲ +410</span>
+            </li>
+            <li class="leaderboard-item">
+              <span class="rank">#3</span>
+              <div class="lb-main">
+                <span class="lb-name">Rohan</span>
+                <span class="lb-meta">4,230 XP · 9-day streak</span>
+              </div>
+              <span class="lb-xp">▲ +250</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <header class="card-header spaced">
+            <div>
+              <h2 class="card-title">Recent Activity</h2>
+              <p class="card-subtitle">Your latest actions.</p>
+            </div>
+          </header>
+
+          <ul class="activity-timeline" id="activityTimeline">
+            <li class="activity-item">
+              <span class="dot"></span>
+              <div class="activity-main">
+                <p class="activity-title">Completed “Set Theory Recap Capsule”.</p>
+                <p class="activity-meta">Discrete Maths · 30 min ago</p>
+              </div>
+              <span class="activity-xp">+40 XP</span>
+            </li>
+            <li class="activity-item">
+              <span class="dot"></span>
+              <div class="activity-main">
+                <p class="activity-title">Uploaded “Arrays Lab Report”.</p>
+                <p class="activity-meta">Programming Lab · 2 hrs ago</p>
+              </div>
+              <span class="activity-xp">+25 XP</span>
+            </li>
+            <li class="activity-item">
+              <span class="dot"></span>
+              <div class="activity-main">
+                <p class="activity-title">Participated in group study chat.</p>
+                <p class="activity-meta">DSA Group · Yesterday</p>
+              </div>
+              <span class="activity-xp">+15 XP</span>
+            </li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const body = document.body;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const menuToggle = document.getElementById("menuToggle");
+      const todayDateEl = document.getElementById("todayDate");
+      const tasksTable = document.getElementById("tasksTable");
+      const pendingTasksCountEl = document.getElementById("pendingTasksCount");
+      const chipButtons = document.querySelectorAll(".chip-group .chip");
+      const courseRows = document.querySelectorAll(".course-row");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const searchInput = document.getElementById("searchInput");
+      const courseTitles = document.querySelectorAll(".course-title");
+      const taskRows = tasksTable.querySelectorAll("tbody tr");
+
+      // Load saved theme
+      const savedTheme = localStorage.getItem("student-dashboard-theme");
+      if (savedTheme === "light") {
+        body.classList.add("light");
+      }
+      updateThemeIcon();
+
+      function updateThemeIcon() {
+        const isLight = body.classList.contains("light");
+        themeIcon.textContent = isLight ? "light_mode" : "dark_mode";
+      }
+
+      themeToggle.addEventListener("click", () => {
+        body.classList.toggle("light");
+        const theme = body.classList.contains("light") ? "light" : "dark";
+        localStorage.setItem("student-dashboard-theme", theme);
+        updateThemeIcon();
+      });
+
+      // Sidebar toggle (mobile)
+      menuToggle.addEventListener("click", () => {
+        body.classList.toggle("sidebar-open");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (window.innerWidth > 1024 || !body.classList.contains("sidebar-open")) return;
+        const sidebar = document.querySelector(".sidebar");
+        const isInsideSidebar = sidebar.contains(e.target);
+        const isMenuToggle = menuToggle.contains(e.target);
+        if (!isInsideSidebar && !isMenuToggle) {
+          body.classList.remove("sidebar-open");
+        }
+      });
+
+      // Today label
+      const today = new Date();
+      const formatted = today.toLocaleDateString("en-IN", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+      });
+      todayDateEl.textContent = `Today · ${formatted}`;
+
+      // Pending task count
+      function updatePendingCount() {
+        let pending = 0;
+        tasksTable.querySelectorAll("tbody tr").forEach((row) => {
+          if (row.dataset.status === "pending") pending += 1;
+        });
+        pendingTasksCountEl.textContent = pending;
+      }
+      updatePendingCount();
+
+      // Filter chips
+      chipButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          chipButtons.forEach((b) => b.classList.remove("chip-active"));
+          btn.classList.add("chip-active");
+
+          courseRows.forEach((row) => {
+            row.style.display = (filter === "all" || row.dataset.type === filter) ? "" : "none";
+          });
+        });
+      });
+
+      // Global search
+      searchInput.addEventListener("input", () => {
+        const query = searchInput.value.toLowerCase().trim();
+
+        courseRows.forEach((row, idx) => {
+          const title = courseTitles[idx].textContent.toLowerCase();
+          const meta  = row.querySelector(".course-meta").textContent.toLowerCase();
+          const tag   = row.querySelector(".course-tag").textContent.toLowerCase();
+          const match = !query || title.includes(query) || meta.includes(query) || tag.includes(query);
+          row.style.opacity = match ? "1" : "0.25";
+          row.style.pointerEvents = match ? "auto" : "none";
+        });
+
+        taskRows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const match = !query || text.includes(query);
+          row.style.opacity = match ? "1" : "0.25";
+          row.style.pointerEvents = match ? "auto" : "none";
+        });
+      });
+
+      // Fake logout
+      logoutBtn.addEventListener("click", () => {
+        alert("Frontend demo only. Connect this to your Django auth/logout.");
+      });
+    });
+  </script>
+</body>
+</html>

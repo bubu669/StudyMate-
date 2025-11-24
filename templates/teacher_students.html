@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students List | StudyMate Teacher</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: white;
+        }
+
+        .topbar {
+            background: #161b22;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 2px solid #30363d;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            background: #21262d;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: #238636;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #2ea043;
+        }
+
+        .student-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .student-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .student-info {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">Students List</div>
+
+    <div class="container">
+
+        <!-- Add Student -->
+        <div class="section-title">Add New Student</div>
+
+        <input type="text" id="studentName" class="input-box" placeholder="Student Name">
+        <input type="text" id="studentRoll" class="input-box" placeholder="Roll No. / ID">
+
+        <button class="btn" onclick="addStudent()">Add Student</button>
+
+        <hr style="margin: 30px 0; border: 0.5px solid #30363d;">
+
+        <!-- Student List -->
+        <div class="section-title">Class Students</div>
+
+        <div id="studentList"></div>
+
+    </div>
+
+    <script>
+        function addStudent() {
+            let name = document.getElementById("studentName").value;
+            let roll = document.getElementById("studentRoll").value;
+
+            if (!name || !roll) {
+                alert("Please enter student name and roll number.");
+                return;
+            }
+
+            let list = document.getElementById("studentList");
+
+            let card = document.createElement("div");
+            card.className = "student-card";
+
+            card.innerHTML = `
+                <div class="student-name">${name}</div>
+                <div class="student-info">Roll No: ${roll}</div>
+            `;
+
+            list.appendChild(card);
+
+            document.getElementById("studentName").value = "";
+            document.getElementById("studentRoll").value = "";
+        }
+    </script>
+
+</body>
+</html>
